@@ -1,0 +1,8 @@
+/* TEAM */
+Creator: Nugroho Yuli Rahmadhani
+TikTok: @nugroho.keren.cid
+YouTube: @NugrohoKeren_cid
+
+/* APP */
+Name: Audionix
+Version: 1.5.0
