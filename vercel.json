@@ -10,7 +10,6 @@
       ]
     }
   ],
-  "regions": ["sin1"],
   "functions": {
     "app/api/music/**/route.ts": {
       "maxDuration": 60
