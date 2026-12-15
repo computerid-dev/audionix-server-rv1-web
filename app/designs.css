@@ -1,0 +1,333 @@
+/*
+ * Audionix design system
+ * ----------------------------------------------------------------------------
+ * The active design is stored on <html data-design="...">; MusicProvider keeps it
+ * in sync with Settings > App Design. Surface colors come from lib/core/theme.ts
+ * (inline --m3-* variables). This file only controls geometry: borders, radius,
+ * shadows, blur and typography weight.
+ *
+ * Rules here are intentionally unlayered so they take priority over Tailwind
+ * utilities without needing !important.
+ *
+ * Designs: neo-brutalism (default) | liquid-glass | glassmorphism | neumorphism
+ * ("liquid-glass" keeps the original Material 3 look from globals.css.)
+ */
+
+/* ------------------------------------------------------------------ */
+/* Shared                                                              */
+/* ------------------------------------------------------------------ */
+
+html[data-design]:not([data-design="liquid-glass"]) {
+  /* Consistent focus ring for keyboard users in every flat design */
+  --ds-focus: var(--m3-primary);
+}
+
+html[data-design] :focus-visible {
+  outline: 2px solid var(--m3-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design] *,
+  html[data-design] *::before,
+  html[data-design] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Icon and pill buttons become rounded rectangles in the three flat designs */
+html[data-design="neo-brutalism"] :is(button, a, [role="button"]).rounded-full,
+html[data-design="glassmorphism"] :is(button, a, [role="button"]).rounded-full,
+html[data-design="neumorphism"] :is(button, a, [role="button"]).rounded-full {
+  border-radius: var(--ds-radius);
+}
+
+/* Arbitrary radii such as rounded-[22px] and the mood tile corner mix */
+html[data-design="neo-brutalism"] :is([class*="rounded-["], [class*="rounded-tl-["], [class*="rounded-tr-["], [class*="rounded-bl-["], [class*="rounded-br-["]),
+html[data-design="glassmorphism"] :is([class*="rounded-["], [class*="rounded-tl-["], [class*="rounded-tr-["], [class*="rounded-bl-["], [class*="rounded-br-["]),
+html[data-design="neumorphism"] :is([class*="rounded-["], [class*="rounded-tl-["], [class*="rounded-tr-["], [class*="rounded-bl-["], [class*="rounded-br-["]) {
+  border-radius: var(--ds-radius-lg);
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Neo Brutalism                                                    */
+/* ------------------------------------------------------------------ */
+
+html[data-design="neo-brutalism"] {
+  --ds-radius: 6px;
+  --ds-radius-lg: 8px;
+  --ds-border: 2px solid var(--m3-border);
+  --ds-shadow: 3px 3px 0 0 var(--m3-border);
+  --ds-shadow-lift: 5px 5px 0 0 var(--m3-border);
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --radius-4xl: 10px;
+}
+
+html[data-design="neo-brutalism"] :is(h1, h2, h3, h4, .font-display) {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+html[data-design="neo-brutalism"] :is(.ax-surface, .ax-surface-high, .liquid-glass, .liquid-glass-elevated) {
+  background-color: var(--m3-surface);
+  background-image: none;
+  border: var(--ds-border);
+  box-shadow: var(--ds-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design="neo-brutalism"] .ax-surface-high {
+  background-color: var(--m3-surface-high);
+}
+
+/* Primary (filled) buttons get a hard offset shadow that "presses in" on tap */
+html[data-design="neo-brutalism"] :is(button, a).bg-\[var\(--m3-primary\)\] {
+  border: var(--ds-border);
+  box-shadow: 2px 2px 0 0 var(--m3-border);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+html[data-design="neo-brutalism"] :is(button, a).bg-\[var\(--m3-primary\)\]:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--m3-border);
+}
+
+html[data-design="neo-brutalism"] :is(button, a).bg-\[var\(--m3-primary\)\]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--m3-border);
+}
+
+html[data-design="neo-brutalism"] :is(input, textarea, select) {
+  border: var(--ds-border);
+  border-radius: var(--ds-radius);
+  background-color: var(--m3-surface);
+}
+
+html[data-design="neo-brutalism"] :is(input, textarea, select):focus {
+  box-shadow: var(--ds-shadow);
+  outline: none;
+}
+
+html[data-design="neo-brutalism"] .skeleton-block {
+  background-color: var(--m3-surface-high);
+  border: 2px solid var(--m3-border);
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. GlassMorphism                                                    */
+/* ------------------------------------------------------------------ */
+
+html[data-design="glassmorphism"] {
+  --ds-radius: 10px;
+  --ds-radius-lg: 14px;
+  --ds-blur: blur(14px) saturate(140%);
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --radius-4xl: 18px;
+  background: linear-gradient(135deg, #cfdcf5 0%, #e3dcf3 48%, #d3ecea 100%) fixed;
+}
+
+html[data-design="glassmorphism"].dark {
+  background: linear-gradient(135deg, #03050a 0%, #0c0b20 52%, #040f16 100%) fixed;
+}
+
+html[data-design="glassmorphism"].dark.pure-black {
+  background: #000000;
+}
+
+html[data-design="glassmorphism"] body,
+html[data-design="glassmorphism"] .bg-\[var\(--m3-bg\)\] {
+  background-color: transparent;
+}
+
+html[data-design="glassmorphism"] :is(.ax-surface, .ax-surface-high, .liquid-glass, .liquid-glass-elevated) {
+  background-color: var(--m3-surface);
+  background-image: none;
+  border: 1px solid var(--m3-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -14px rgba(15, 23, 42, 0.35);
+  backdrop-filter: var(--ds-blur);
+  -webkit-backdrop-filter: var(--ds-blur);
+}
+
+html[data-design="glassmorphism"] .ax-surface-high {
+  background-color: var(--m3-surface-high);
+}
+
+html[data-design="glassmorphism"] :is(input, textarea, select) {
+  border: 1px solid var(--m3-border);
+  border-radius: var(--ds-radius);
+  background-color: var(--m3-surface);
+  backdrop-filter: var(--ds-blur);
+  -webkit-backdrop-filter: var(--ds-blur);
+}
+
+html[data-design="glassmorphism"] .skeleton-block {
+  background-color: var(--m3-surface-high);
+}
+
+/* Heavy blur is costly on weak phones; honor the OS "reduce transparency" switch */
+@media (max-width: 1023px) {
+  html[data-design="glassmorphism"] {
+    --ds-blur: blur(10px) saturate(130%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-design="glassmorphism"] {
+    --ds-blur: none;
+  }
+  html[data-design="glassmorphism"] :is(.ax-surface, .liquid-glass, .liquid-glass-elevated) {
+    background-color: var(--m3-surface-high);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. NeuMorphism                                                      */
+/* ------------------------------------------------------------------ */
+
+html[data-design="neumorphism"] {
+  --ds-radius: 12px;
+  --ds-radius-lg: 16px;
+  --nm-light: #ffffff;
+  --nm-dark: #b4bed0;
+  --nm-raised: 6px 6px 14px var(--nm-dark), -6px -6px 14px var(--nm-light);
+  --nm-raised-sm: 3px 3px 8px var(--nm-dark), -3px -3px 8px var(--nm-light);
+  --nm-inset: inset 3px 3px 7px var(--nm-dark), inset -3px -3px 7px var(--nm-light);
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 18px;
+  --radius-4xl: 20px;
+}
+
+html[data-design="neumorphism"].dark {
+  --nm-light: #1f2229;
+  --nm-dark: #0a0b0e;
+}
+
+html[data-design="neumorphism"].dark.pure-black {
+  --nm-light: #15161a;
+  --nm-dark: #030304;
+}
+
+html[data-design="neumorphism"] :is(.ax-surface, .liquid-glass, .liquid-glass-elevated) {
+  background-color: var(--m3-surface);
+  background-image: none;
+  border: none;
+  box-shadow: var(--nm-raised-sm);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* "High" surfaces read as pressed-in wells */
+html[data-design="neumorphism"] .ax-surface-high {
+  background-color: var(--m3-surface-high);
+  border: none;
+  box-shadow: var(--nm-inset);
+}
+
+html[data-design="neumorphism"] :is(button, a).bg-\[var\(--m3-primary\)\] {
+  box-shadow: var(--nm-raised-sm);
+  transition: box-shadow 140ms ease;
+}
+
+html[data-design="neumorphism"] :is(button, a).bg-\[var\(--m3-primary\)\]:active {
+  box-shadow: var(--nm-inset);
+}
+
+html[data-design="neumorphism"] :is(input, textarea, select) {
+  border: none;
+  border-radius: var(--ds-radius);
+  background-color: var(--m3-surface);
+  box-shadow: var(--nm-inset);
+}
+
+html[data-design="neumorphism"] .skeleton-block {
+  background-color: var(--m3-surface-high);
+  box-shadow: var(--nm-inset);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pop-out player (floating pill, Document PiP window)                 */
+/* Always dark so its white text stays readable; geometry follows design */
+/* ------------------------------------------------------------------ */
+
+html[data-design="neo-brutalism"] .popout-surface {
+  background: #111111;
+  border: 3px solid #f2f0ea;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 0 #f2f0ea;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design="glassmorphism"] .popout-surface {
+  background: rgba(16, 23, 43, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+html[data-design="neumorphism"] .popout-surface {
+  background: #22262e;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 6px 6px 14px #0c0d10, -5px -5px 12px #2e333d;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop navigation bar: a different structure per design           */
+/* ------------------------------------------------------------------ */
+
+/* Neo Brutalism: edge-to-edge bar fixed to the top, blocky active tab */
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] {
+  top: 0;
+  margin: 0;
+  border-radius: 0;
+  border-width: 0 0 3px 0;
+  box-shadow: none;
+}
+
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] nav button {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12.5px;
+  border: 2px solid transparent;
+}
+
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] [aria-current="page"] {
+  border-color: var(--m3-border);
+  box-shadow: 2px 2px 0 0 var(--m3-border);
+}
+
+/* GlassMorphism: compact floating bar centered over the content */
+html[data-design="glassmorphism"] header[aria-label="Primary navigation"] {
+  max-width: 880px;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+}
+
+/* NeuMorphism: raised bar, the active tab is pressed in */
+html[data-design="neumorphism"] header[aria-label="Primary navigation"] {
+  box-shadow: var(--nm-raised);
+}
+
+html[data-design="neumorphism"] header[aria-label="Primary navigation"] [aria-current="page"] {
+  background-color: var(--m3-surface);
+  box-shadow: var(--nm-inset);
+}
