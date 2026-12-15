@@ -100,12 +100,26 @@ export async function GET(req: NextRequest) {
     const quickPickCandidates =
       chartTracks.length > 0 ? [...chartTracks, ...shelfTracks] : shelfTracks;
 
+    // YouTube Music mengatur beranda berdasarkan IP server, bukan parameter gl. Supaya pengguna
+    // Indonesia tetap melihat lagu lokal di paling atas, rak "Hits Indonesia" selalu disisipkan di depan.
+    const localShelf: HomeShelf[] =
+      gl.toUpperCase() === 'ID' && chartTracks.length > 0
+        ? [
+            {
+              id: 'top-indonesia',
+              title: 'Hits Indonesia',
+              items: chartTracks.map((t) => ({ ...t, kind: 'TRACK' as const })),
+            },
+          ]
+        : [];
+    const allShelves = [...localShelf, ...shelves];
+
     const body = {
-      shelves,
+      shelves: allShelves,
       quickPickCandidates: quickPickCandidates.slice(0, 32),
       source: 'ytmusic-api',
     };
-    if (shelves.length > 0) homeCache.set(cacheKey, { at: Date.now(), body });
+    if (allShelves.length > 0) homeCache.set(cacheKey, { at: Date.now(), body });
     return NextResponse.json(body);
   } catch (error) {
     console.error('Home API fallback triggered:', error);
